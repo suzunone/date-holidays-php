@@ -12,7 +12,7 @@
          requireCoverageMetadata="true"
 >
   <testsuites>
-    <testsuite name="Suzunome\JapaneseDate">
+    <testsuite name="Suzunone\DateHolidays">
       <directory suffix="Test.php">tests</directory>
     </testsuite>
   </testsuites>
@@ -25,10 +25,10 @@
 
   <php>
     <env name="APP_ENV" value="testing"/>
-    <env name="JAPANESE_DATE_TEST_PROCESS_LIMIT" value="20"/>
-    <env name="JAPANESE_DATE_TEST_PROCESS_LIMIT_PCOV" value="20"/>
-    <env name="JAPANESE_DATE_TEST_PROCESS_LIMIT_XDEBUG" value="1"/>
-    <env name="JAPANESE_DATE_TEST_PROCESS_LIMIT_PHPDBG" value="1"/>
+    <env name="DATE_HOLIDAYS_TEST_PROCESS_LIMIT" value="20"/>
+    <env name="DATE_HOLIDAYS_TEST_PROCESS_LIMIT_PCOV" value="20"/>
+    <env name="DATE_HOLIDAYS_TEST_PROCESS_LIMIT_XDEBUG" value="1"/>
+    <env name="DATE_HOLIDAYS_TEST_PROCESS_LIMIT_PHPDBG" value="1"/>
     <ini name="memory_limit" value="2G"/>
   </php>
 

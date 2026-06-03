@@ -15,27 +15,11 @@ $srcIterator = Finder::create()
     ->files()
     ->name('*.php')
     ->in(__DIR__ . '/src')
-    ->path('/^DateTime(Immutable)?\.php/')
-    ->path('/^DateTimeInterface\.php/')
-    ->path('/^DateInterval\.php/')
-    ->path('/^DatePeriod\.php/')
-    ->path('/^DateBusiness\.php/')
-    ->path('/^CacheMode\.php/')
-    ->path('/^Calendar\.php/')
-
-    ->path('/^Values/') // Values/ ディレクトリ以下を丸ごと対象にする
-    ->path('/^Exceptions/') // Exceptions/ ディレクトリ以下を丸ごと対象にする
-    ->path('/^Traits/') // Traits/ ディレクトリ以下を丸ごと対象にする
     ->exclude('test'); // ignore指定されていたtestディレクトリを除外
 
-$carbonIterator = Finder::create()
-    ->files()
-    ->name('/^Carbon(Immutable|Interval|Period)?\.php$/')
-    ->in(__DIR__ . '/vendor/nesbot/carbon/src/Carbon');
 
 $iterator = new AppendIterator();
 $iterator->append($srcIterator->getIterator());
-$iterator->append($carbonIterator->getIterator());
 
 // 2. public のみを出力するフィルターを定義
 class NoMagicMethodFilter extends PublicFilter
