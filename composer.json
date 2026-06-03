@@ -1,6 +1,7 @@
 {
     "name": "suzunone/date-holidays",
-    "description": "world-wide holidays in gregorian calender",
+    "description": "world-wide holidays in Gregorian calender",
+    "type": "library",
     "require": {
         "php": ">=8.2",
         "ext-calendar": "*",
@@ -13,7 +14,8 @@
         "friendsofphp/php-cs-fixer": "^3.95",
         "rector/rector": "^2.4",
         "code-lts/doctum": "^5.6",
-        "fzaninotto/faker": "^1.5.0"
+        "fzaninotto/faker": "^1.5.0",
+        "brianium/paratest": "^7.8"
     },
     "license": ["ISC", "CC-BY-3.0"],
     "autoload": {
@@ -29,14 +31,20 @@
     ],
     "scripts": {
         "cs-fix": "vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php",
-        "doc": "vendor/bin/doctum doctum-md.php",
-        "doc-html": "vendor/bin/doctum doctum.php",
-        "test": "phpunit",
-        "rector": "vendor/bin/rector"
+        "doc": "vendor/bin/doctum.php update doctum-md.php -vvv --force",
+        "doc-html": "vendor/bin/doctum.php update doctum.php -vvv --force",
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "paratest --configuration phpunit.xml --processes=20 --functional"
+        ],
+        "test:serial": "phpunit",
+        "rector": "vendor/bin/rector",
+        "build-data": "bin/build-data.php",
+        "build": "composer build-data && composer rector && composer cs-fix && composer doc"
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\DateHolidays\\": "tests/Tests/DateHolidays"
+            "Tests\\Suzunone\\DateHolidays\\": "tests/Tests/Suzunone/DateHolidays"
         }
     }
 }

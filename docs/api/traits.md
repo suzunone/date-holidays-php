@@ -1,0 +1,4 @@
+# All Traits
+
+| Trait | Description |
+|---|---|
